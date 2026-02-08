@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be My Valentine?</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  /* background: linear-gradient(135deg, #ffdde1, #ee9ca7); */
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, sans-serif;
+}
+
+.card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(255,255,255,0.08);
+
+  text-align: center;
+  width: min(90vw, 380px);
+}
+
+.buttons {
+  margin-top: 1.5rem;
+  position: relative;
+  height: 140px;
+}
+
+button {
+  font-size: 1.1rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yes {
+  background: #ff5fa2;
+  color: white;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+#no {
+  background: #ddd;
+  color: #333;
+  left: 50%;
+  top: 70px;
+  transform: translateX(-50%);
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-box {
+  background: white;
+  padding: 2rem 2.2rem;
+  border-radius: 20px;
+  width: 260px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.popup-box h2 {
+  margin: 0;
+}
+
+.popup-box button {
+  position: static;
+  transform: none;
+  margin: 0;
+  padding: 0.6rem 1.4rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💖</h1>
+  <div class="buttons">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 😭</button>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h2>pleaseeeee 🥺</h2>
+    <button id="popupBtn">okay fine</button>
+  </div>
+</div>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const popup = document.getElementById("popup");
+const popupBtn = document.getElementById("popupBtn");
+const buttons = document.querySelector(".buttons");
+
+let yesScale = 1;
+let noScale = 1;
+
+function moveNo() {
+  const maxX = buttons.offsetWidth - no.offsetWidth;
+  const minY = 70;
+  const maxY = buttons.offsetHeight - no.offsetHeight;
+
+  no.style.left = Math.random() * maxX + "px";
+  no.style.top = minY + Math.random() * (maxY - minY) + "px";
+
+  yesScale += 0.15;
+  noScale -= 0.1;
+
+  yes.style.transform = `translateX(-50%) scale(${yesScale})`;
+  no.style.transform = `translateX(-50%) scale(${noScale})`;
+
+  if (yesScale > 2.2 || noScale < 0.4) {
+    popup.style.display = "flex";
+  }
+}
+
+function resetButtons() {
+  popup.style.display = "none";
+  yesScale = 1;
+  noScale = 1;
+  yes.style.transform = "translateX(-50%) scale(1)";
+  no.style.transform = "translateX(-50%) scale(1)";
+  no.style.left = "50%";
+  no.style.top = "70px";
+}
+
+no.addEventListener("mouseenter", moveNo);
+no.addEventListener("click", moveNo);
+popupBtn.addEventListener("click", resetButtons);
+yes.addEventListener("click", () => location.href = "yes.html");
+</script>
+
+</body>
+</html>
